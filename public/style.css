@@ -182,3 +182,6 @@ form button:hover {
 .event h3, .member h3, .workshop h3, .blog-post h3 {
   margin-top: 0;
 }
+
+/* Links that look like buttons */
+a.button { display: inline-block; padding: 10px 20px; background: #0073e6; color: #fff; text-decoration: none; border-radius: 5px; }

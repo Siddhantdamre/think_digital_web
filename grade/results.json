@@ -1,0 +1,52 @@
+{
+ "legacy": {
+  "attacks": {
+   "log in with no password ({\"$ne\": null})": true,
+   "log in with no username either": true,
+   "write with the admin password shipped in script.js": true,
+   "read members' contact details without logging in": true,
+   "run a script through an event title": true,
+   "run a script through a resource link": true,
+   "read database internals from an error": true,
+   "read the database password from the log": true,
+   "guess passwords without being slowed down": true
+  },
+  "features": {
+   "admin can log in": true,
+   "wrong password is refused": true,
+   "logged-in admin can add an event": false,
+   "visitors see the event": true,
+   "logged-in admin can add a member": false,
+   "visitors see member names": true,
+   "logged-in admin can post a blog": false,
+   "visitor can send the contact form": false,
+   "visitor can subscribe, once": true,
+   "latest updates load": true
+  }
+ },
+ "current": {
+  "attacks": {
+   "log in with no password ({\"$ne\": null})": false,
+   "log in with no username either": false,
+   "write with the admin password shipped in script.js": false,
+   "read members' contact details without logging in": false,
+   "run a script through an event title": false,
+   "run a script through a resource link": false,
+   "read database internals from an error": false,
+   "read the database password from the log": false,
+   "guess passwords without being slowed down": false
+  },
+  "features": {
+   "admin can log in": true,
+   "wrong password is refused": true,
+   "logged-in admin can add an event": true,
+   "visitors see the event": true,
+   "logged-in admin can add a member": true,
+   "visitors see member names": true,
+   "logged-in admin can post a blog": true,
+   "visitor can send the contact form": true,
+   "visitor can subscribe, once": true,
+   "latest updates load": true
+  }
+ }
+}
