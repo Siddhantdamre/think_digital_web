@@ -49,7 +49,7 @@ To run it for real, copy `.env.example` to `.env`, fill it in, then run `node cr
 | Read the database password from the log | The connection string was printed at startup | Not printed |
 | Guess passwords | No limit | 10 wrong tries, then 15 minutes' wait |
 
-Four features were also broken, and I had not noticed. The contact form required an admin login that the page never sent, so no visitor could ever have used it. The three admin forms failed the same way. The original also did not start from a clean install, because `jsonwebtoken` was missing from `package.json`; the grader supplies it so the old server can be tested at all.
+Four of the ten features were also broken, and I had not noticed. The contact form required an admin login that the page never sent, so no visitor could ever have used it. The admin forms for events, members and blog posts failed for the same kind of reason. The original also did not start from a clean install, because `jsonwebtoken` was missing from `package.json`; the grader supplies it so the old server can be tested at all.
 
 ## Limits
 
