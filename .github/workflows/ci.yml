@@ -22,7 +22,7 @@ jobs:
       - name: Same tests against a real MongoDB
         run: |
           set -o pipefail
-          npm test 2>&1 | tee test.log || { grep -E "not ok|AssertionError|Error:|expected|actual|\+ |\- " test.log | head -40 | while read -r l; do echo "::error::$l"; done; exit 1; }
+          npm test 2>&1 | tee test.log || { awk '/not ok/{f=1} f' test.log | head -45 | while read -r l; do echo "::error::$l"; done; exit 1; }
         env:
           GRADE_MONGO_URI: mongodb://127.0.0.1:27017/think_digital_grade
       - run: npm audit --omit=dev --audit-level=high
