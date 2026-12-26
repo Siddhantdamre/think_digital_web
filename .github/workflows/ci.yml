@@ -20,7 +20,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - name: Same tests against a real MongoDB
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test.log || { grep -E "not ok|AssertionError|Error:|expected|actual|\+ |\- " test.log | head -40 | while read -r l; do echo "::error::$l"; done; exit 1; }
         env:
           GRADE_MONGO_URI: mongodb://127.0.0.1:27017/think_digital_grade
       - run: npm audit --omit=dev --audit-level=high
