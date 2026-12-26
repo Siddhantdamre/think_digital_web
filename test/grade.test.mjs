@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
-import { grade, summary } from '../grade/grade.mjs';
+import { grade } from '../grade/grade.mjs';
 const require = createRequire(import.meta.url);
 
 test('every attack works on the old version', async () => {
-  const s = summary(await grade('legacy'));
-  assert.equal(s.attacksThatWork, s.attacks);
+  const r = await grade('legacy');
+  assert.deepEqual(Object.entries(r.attacks).filter(([, v]) => !v).map(([k]) => k), [], 'attacks that did not work on the old version');
 });
 test('no attack works on the current version, and every feature does', async () => {
   const r = await grade('.');
