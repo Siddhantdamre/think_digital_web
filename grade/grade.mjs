@@ -64,9 +64,9 @@ export async function grade(dir) {
       'admin can log in': login.status === 200 && Boolean(login.json?.token),
       'wrong password is refused': (await post('/login', { ...ADMIN, password: 'nope' })).status === 401,
       'logged-in admin can add an event': (await asAdmin('/events', event('Meetup'))).status === 201,
-      'visitors see the event': (await get('/events')).json?.some(e => e.title === 'Seeded event') ?? false,
+      'visitors see the event': [(await get('/events')).json].flat().some(e => e?.title === 'Seeded event'),
       'logged-in admin can add a member': (await asAdmin('/members', { name: 'Ravi', role: 'Member', contact: 'r@example.com' })).status === 201,
-      'visitors see member names': (await get('/members')).json?.some(m => m.name === 'Asha') ?? false,
+      'visitors see member names': [(await get('/members')).json].flat().some(m => m?.name === 'Asha'),
       'logged-in admin can post a blog': (await asAdmin('/blogs', { title: 'Post', content: 'Hello' })).status === 201,
       'visitor can send the contact form': await (async () => {
         const page = await render(dir, 'contact.html', 'contact-form', {});

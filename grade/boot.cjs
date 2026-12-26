@@ -16,8 +16,11 @@ if (process.env.GRADE_MEMORY) {
   };
 } else {
   const connect = mongoose.connect.bind(mongoose);
-  mongoose.connect = async (...a) => {
-    const m = await connect(...a);
+  mongoose.connect = async (uri, opts = {}) => {
+    // Old servers pass options the current driver refuses (useNewUrlParser, useUnifiedTopology were
+    // removed in driver 4). They change nothing today, so drop them: the grade is about the app.
+    const { useNewUrlParser, useUnifiedTopology, useCreateIndex, useFindAndModify, ...rest } = opts || {};
+    const m = await connect(uri, rest);
     await m.connection.dropDatabase();
     await Promise.all(Object.values(mongoose.models).map(x => x.createIndexes()));
     for (const [model, doc] of seed) await mongoose.model(model).collection.insertOne({ ...doc, ...(doc.password && { password: await hash(doc.password) }) });
